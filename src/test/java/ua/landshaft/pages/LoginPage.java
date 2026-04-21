@@ -58,13 +58,15 @@ public class LoginPage extends BasePage {
     }
 
     public void fillEmail(String email) {
-        waitVisible(EMAIL_FIELD).clear();
-        driver.findElement(EMAIL_FIELD).sendKeys(email);
+        var field = waitVisible(EMAIL_FIELD);
+        field.clear();
+        field.sendKeys(email);
     }
 
     public void fillPassword(String password) {
-        waitVisible(PASSWORD_FIELD).clear();
-        driver.findElement(PASSWORD_FIELD).sendKeys(password);
+        var field = waitVisible(PASSWORD_FIELD);
+        field.clear();
+        field.sendKeys(password);
     }
 
     public void submit() {

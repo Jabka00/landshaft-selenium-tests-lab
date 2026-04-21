@@ -96,9 +96,11 @@ public class ProductPage extends BasePage {
     }
 
     public String availabilityText() {
-        for (WebElement el : findFirstNonEmpty(AVAILABILITY_LOCATORS)) {
-            String text = el.getText().trim();
-            if (!text.isEmpty()) return text;
+        for (By locator : AVAILABILITY_LOCATORS) {
+            for (WebElement el : findAll(locator)) {
+                String text = el.getText().trim();
+                if (!text.isEmpty()) return text;
+            }
         }
         return "";
     }
